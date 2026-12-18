@@ -27,9 +27,30 @@ function updateDisplay(number) {
   if (operator === '') {
     firstNumber += number;
     display.textContent = firstNumber;
+  } else {
+    secondNumber += number;
+    display.textContent = secondNumber;
   }
 }
 
 document.querySelectorAll('.digit').forEach((btn) => {
   btn.addEventListener('click', () => updateDisplay(btn.textContent));
+});
+
+document.querySelectorAll('.operator').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    operator = btn.dataset.op;
+  });
+});
+
+document.querySelector('#equal').addEventListener('click', () => {
+  const result = operate(operator, Number(firstNumber), Number(secondNumber));
+  display.textContent = result;
+  firstNumber = String(result);
+  operator = '';
+  secondNumber = '';
+});
+
+document.querySelector('#clear').addEventListener('click', () => {
+  display.textContent = '';
 });
