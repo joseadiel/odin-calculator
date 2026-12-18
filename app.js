@@ -3,9 +3,9 @@ const subtract = (num1, num2) => num1 - num2;
 const multiply = (num1, num2) => num1 * num2;
 const divide = (num1, num2) => num1 / num2;
 
-let firstNumber = 0;
+let firstNumber = '';
 let operator = '';
-let secondNumber = 0;
+let secondNumber = '';
 
 function operate(op, fn, sn) {
   if (op === '+') {
@@ -16,5 +16,20 @@ function operate(op, fn, sn) {
     return multiply(fn, sn);
   } else if (op === '/') {
     return divide(fn, sn);
+  } else {
+    return null;
   }
 }
+
+const display = document.querySelector('.display');
+
+function updateDisplay(number) {
+  if (operator === '') {
+    firstNumber += number;
+    display.textContent = firstNumber;
+  }
+}
+
+document.querySelectorAll('.digit').forEach((btn) => {
+  btn.addEventListener('click', () => updateDisplay(btn.textContent));
+});
